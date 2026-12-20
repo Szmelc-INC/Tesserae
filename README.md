@@ -200,7 +200,7 @@ go test -race ./...
 
 ```sh
 curl -fsSL https://szmelc-inc.github.io/SAUR/add | sudo bash   # once: adds [saur] to pacman.conf
-sudo pacman -S tesserae-git
+sudo pacman -S tesserae
 ```
 
 **Nix**:
