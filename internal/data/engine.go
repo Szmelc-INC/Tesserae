@@ -10,10 +10,11 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
-	"syscall"
 	"time"
 
 	"github.com/sernik77/tesserae/internal/config"
@@ -45,18 +46,30 @@ func ShellPath(configured string) string {
 	if p, err := exec.LookPath("bash"); err == nil {
 		return p
 	}
+	if runtime.GOOS == "windows" {
+		return "cmd"
+	}
 	return "sh"
+}
+
+// shellFlag is how the shell takes a command string.
+func shellFlag(shell string) string {
+	switch strings.ToLower(strings.TrimSuffix(filepath.Base(shell), filepath.Ext(shell))) {
+	case "cmd":
+		return "/C"
+	case "powershell", "pwsh":
+		return "-Command"
+	}
+	return "-c"
 }
 
 // shellCmd prepares a shell command in its own process group so that
 // cancelling it also kills its children (sleep, tail -f, journalctl…), which
 // would otherwise keep the output pipe open.
 func shellCmd(ctx context.Context, shell, command string) *exec.Cmd {
-	cmd := exec.CommandContext(ctx, ShellPath(shell), "-c", command)
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	cmd.Cancel = func() error {
-		return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
-	}
+	sh := ShellPath(shell)
+	cmd := exec.CommandContext(ctx, sh, shellFlag(sh), command)
+	killTree(cmd)
 	cmd.WaitDelay = time.Second
 	return cmd
 }
