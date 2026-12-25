@@ -1,7 +1,7 @@
 # Maintainer: SilverX <serainox@gmail.com>
 pkgname=tesserae
 _repo=Tesserae
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Free-canvas TUI dashboards in Go: log/exec/http sources, regex rules, live editor"
 arch=('x86_64' 'aarch64')

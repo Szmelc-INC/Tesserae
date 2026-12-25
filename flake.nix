@@ -12,7 +12,7 @@
       packages = forAllSystems (pkgs: rec {
         tesserae = pkgs.buildGoModule {
           pname = "tesserae";
-          version = "1.0.0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
+          version = "1.1.0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
           src = ./.;
           vendorHash = "sha256-TnLRlX5m05ukXzgHqObVsxIfiV91FpdljIg1QbVRasY=";
           subPackages = [ "." ];

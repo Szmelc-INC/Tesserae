@@ -21,7 +21,7 @@ import (
 	"github.com/sernik77/tesserae/internal/tmpl"
 )
 
-const version = "1.0.0"
+const version = "1.1.0"
 
 const usage = `Tesserae %s — universal TUI dashboards and control panels
 
