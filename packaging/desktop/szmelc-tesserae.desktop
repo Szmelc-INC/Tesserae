@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Tesserae
+GenericName=Terminal dashboards
+Comment=Build and run dashboards and control panels in the terminal
+Exec=sh -c "if [ -e ~/.config/tesserae/default.toml ]; then tesserae ~/.config/tesserae/default.toml; else tesserae --edit ~/.config/tesserae/default.toml; fi || { echo; echo 'Press Enter to close'; read _; }"
+TryExec=tesserae
+Icon=tesserae
+Terminal=true
+Categories=System;Monitor;ConsoleOnly;X-Szmelc;
+Keywords=szmelc;dashboard;monitor;logs;panel;tui;
+StartupNotify=false
