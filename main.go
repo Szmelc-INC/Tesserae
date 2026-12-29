@@ -21,7 +21,8 @@ import (
 	"github.com/sernik77/tesserae/internal/tmpl"
 )
 
-const version = "1.1.0"
+// version is a var so that release builds can stamp the tag: -ldflags "-X main.version=…".
+var version = "1.1.0"
 
 const usage = `Tesserae %s — universal TUI dashboards and control panels
 
