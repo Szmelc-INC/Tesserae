@@ -19,6 +19,11 @@
           env.CGO_ENABLED = 0;
           ldflags = [ "-s" "-w" ];
           postInstall = ''
+            install -Dm644 packaging/desktop/szmelc-tesserae.desktop -t $out/share/applications
+            install -Dm644 packaging/desktop/tesserae.svg -t $out/share/icons/hicolor/scalable/apps
+            for s in 256 128 64 32; do
+              install -Dm644 packaging/desktop/tesserae-$s.png $out/share/icons/hicolor/"$s"x"$s"/apps/tesserae.png
+            done
             install -Dm644 README.md -t $out/share/doc/tesserae
             install -Dm644 configs/examples/*.toml -t $out/share/doc/tesserae/examples
           '';
