@@ -30,6 +30,7 @@ go build -o tesserae .
 ./tesserae configs/examples/demo.toml            # self-contained demo control panel (bash only)
 ./tesserae configs/examples/system.toml          # CPU / memory / disk / network / journal from /proc
 ./tesserae configs/examples/ollama.toml          # Ollama + llama.cpp + AMD GPU (port of od.zsh)
+./tesserae configs/examples/ollama-panel.toml    # the same data as a denser control panel
 
 ./tesserae --edit my.toml                        # build a new dashboard from scratch
 ./tesserae --probe 3s configs/examples/ollama.toml   # run sources headless, print every variable
